@@ -7,7 +7,6 @@ gem "sprockets-rails", "~> 3.5"
 gem "sassc-rails"
 gem "image_processing"
 
-
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.3"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
