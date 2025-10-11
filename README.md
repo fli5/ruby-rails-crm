@@ -1,24 +1,109 @@
-# README
+```bash
+rails new ruby-rails-crm
+rails generate model Customer full_name:string phone_number:string email:string notes:text
+rails db:migate 
+```
+```ruby
+# Gemfile
+gem "devise"
+gem "activeadmin", "~> 3.0"
+gem "sprockets", "~> 4.2"
+gem "sprockets-rails", "~> 3.5"
+gem "sassc-rails"
+gem "image_processing"
+# gem "propshaft"
+```
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+/app/assets/config/manifest.js
+```javascript
+//= link_tree ../images
+//= link_directory ../javascripts .js
+//= link_directory ../stylesheets .css
+```
 
-Things you may want to cover:
+```bash
+rails generate devise:install                
+rails generate active_admin:install
+rails db:migrate
+rails db:seed 
+```
 
-* Ruby version
+```ruby
+# /app/admin/admin_users.rb
+ActiveAdmin.register AdminUser do
+  permit_params :email, :password, :password_confirmation
 
-* System dependencies
+  index do
+    selectable_column
+    id_column
+    column :email
+    column :current_sign_in_at
+    column :sign_in_count
+    column :created_at
+    actions
+  end
 
-* Configuration
+  filter :email
+  filter :current_sign_in_at
+  filter :sign_in_count
+  filter :created_at
 
-* Database creation
+  form do |f|
+    f.inputs do
+      f.input :email
+      f.input :password
+      f.input :password_confirmation
+    end
+    f.actions
+  end
+end
 
-* Database initialization
+```
 
-* How to run the test suite
 
-* Services (job queues, cache servers, search engines, etc.)
+rails active_storage:install   
+rails db:migrate
+```ruby
+# /config/initializers/ransack_active_storage.rb
+Rails.application.config.to_prepare do
+  # Allow Ransack to safely query ActiveStorage attachments
+  ActiveStorage::Attachment.class_eval do
+    def self.ransackable_attributes(auth_object = nil)
+      %w[id name record_type record_id blob_id created_at]
+    end
 
-* Deployment instructions
+    def self.ransackable_associations(auth_object = nil)
+      %w[blob record]
+    end
+  end
 
-* ...
+  # Allow Ransack to safely query ActiveStorage blobs
+  ActiveStorage::Blob.class_eval do
+    def self.ransackable_attributes(auth_object = nil)
+      %w[id key filename content_type metadata service_name byte_size checksum created_at]
+    end
+
+    def self.ransackable_associations(auth_object = nil)
+      %w[attachments]
+    end
+  end
+end
+
+```
+
+rails generate active_admin:resource Customer
+```ruby
+# /app/models/customer.rb
+class Customer < ApplicationRecord
+  has_one_attached :avatar
+  validates :full_name, presence: true
+  validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
+  def self.ransackable_associations(auth_object = nil)
+    [ "avatar_attachment", "avatar_blob" ]
+  end
+
+  def self.ransackable_attributes(auth_object = nil)
+    [ "created_at", "email", "full_name", "id", "notes", "phone_number", "updated_at" ]
+  end
+end
+```
