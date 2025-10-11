@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   get "customers/index"
   get "customers/alphabetized", to: "customers#alphabetized", as: "customers_alphabetized"
+  get "customers/missing_email", to: "customers#missing_email", as: "customers_missing_email"
 
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
@@ -17,11 +18,3 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 end
-#
-#
-# Rails.application.routes.draw do
-#   root "customers#index"
-#
-#
-#   get "customers/missing_email", to: "customers#missing_email", as: "customers_missing_email"
-# end

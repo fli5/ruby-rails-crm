@@ -8,5 +8,9 @@ class CustomersController < ApplicationController
     render :index
   end
 
+  def missing_email
+    @customers = Customer.where(email: [nil, ""])
+    render :index
+  end
 
 end
