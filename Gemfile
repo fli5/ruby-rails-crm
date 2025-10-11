@@ -1,9 +1,17 @@
 source "https://rubygems.org"
 
+gem "devise"
+gem "activeadmin","~> 3.0"
+gem "sprockets", "~> 4.2"
+gem "sprockets-rails", "~> 3.5"
+gem 'sassc-rails'
+gem "image_processing"
+
+
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.3"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
-gem "propshaft"
+# gem "propshaft"
 # Use sqlite3 as the database for Active Record
 gem "sqlite3", ">= 2.1"
 # Use the Puma web server [https://github.com/puma/puma]
