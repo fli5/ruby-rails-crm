@@ -1,33 +1,55 @@
+# Rails 8.x (Sprocket) + Active Admin + Bulma 
+## Create a Rails Application
 ```bash
-rails new ruby-rails-crm
-rails generate model Customer full_name:string phone_number:string email:string notes:text
-rails db:migate 
+  rails new ruby-rails-crm
 ```
-```ruby
-# Gemfile
-gem "devise"
-gem "activeadmin", "~> 3.0"
-gem "sprockets", "~> 4.2"
-gem "sprockets-rails", "~> 3.5"
-gem "sassc-rails"
-gem "image_processing"
-# gem "propshaft"
+## Generate a Customer Model
+```bash
+  rails generate model Customer full_name:string phone_number:string email:string notes:text
+  rails db:migate 
 ```
 
-/app/assets/config/manifest.js
+## Set up Active Admin
+### 1. Since the Active Admin doesn't support the Propshaft, Replace it with the Sprocket
+```bash
+gem "sprockets", "~> 4.2"
+gem "sprockets-rails", "~> 3.5"
+# gem "propshaft"
+```
+### 2. Create /app/assets/config/manifest.js
 ```javascript
 //= link_tree ../images
 //= link_directory ../javascripts .js
 //= link_directory ../stylesheets .css
+//= link application.js
+//= link application.css
 ```
-
+### 3. Import Bulma and adjust the way that assets load
+```erb
+# views/layout/application.html.erb
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%#= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <!-- Using Sprockets to manage assets instead of Propshaft -->
+    <%#= javascript_importmap_tags %>
+    <%= stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+    
+    <!-- Load Bulma CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+```
+### 4. Add the Active Admin to the app
+```ruby
+# Gemfile
+gem "devise"
+gem "activeadmin", "~> 3.0"
+```
 ```bash
-rails generate devise:install                
-rails generate active_admin:install
-rails db:migrate
-rails db:seed 
+  rails generate devise:install                
+  rails generate active_admin:install
+  rails db:migrate
+  rails db:seed 
 ```
-
+### 5. Set up dashboard
 ```ruby
 # /app/admin/admin_users.rb
 ActiveAdmin.register AdminUser do
@@ -59,10 +81,16 @@ ActiveAdmin.register AdminUser do
 end
 
 ```
-
-
-rails active_storage:install   
-rails db:migrate
+## Enable image feature for the app
+```bash
+gem "sassc-rails"
+gem "image_processing"
+```
+```bash
+  rails active_storage:install   
+  rails db:migrate
+```
+### Set up Active Storage
 ```ruby
 # /config/initializers/ransack_active_storage.rb
 Rails.application.config.to_prepare do
@@ -88,10 +116,12 @@ Rails.application.config.to_prepare do
     end
   end
 end
-
 ```
-
-rails generate active_admin:resource Customer
+## Add Customer Model to the Active Admin
+```bash
+  rails generate active_admin:resource Customer
+```
+### 1. Set up the Customer Model to allow to be managed on the Active Admin
 ```ruby
 # /app/models/customer.rb
 class Customer < ApplicationRecord
