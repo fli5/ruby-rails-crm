@@ -1,5 +1,4 @@
 ActiveAdmin.register Customer do
-
   # See permitted parameters documentation:
   # https://github.com/activeadmin/activeadmin/blob/master/docs/2-resource-customization.md#setting-up-strong-parameters
   #
@@ -36,7 +35,7 @@ ActiveAdmin.register Customer do
       row :notes
       row :avatar do |customer|
         if customer.avatar.attached?
-          image_tag url_for(customer.avatar), height: '100'
+          image_tag url_for(customer.avatar), height: "100"
         end
       end
     end

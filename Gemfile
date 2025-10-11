@@ -1,10 +1,10 @@
 source "https://rubygems.org"
 
 gem "devise"
-gem "activeadmin","~> 3.0"
+gem "activeadmin", "~> 3.0"
 gem "sprockets", "~> 4.2"
 gem "sprockets-rails", "~> 3.5"
-gem 'sassc-rails'
+gem "sassc-rails"
 gem "image_processing"
 
 
